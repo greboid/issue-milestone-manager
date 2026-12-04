@@ -35,5 +35,5 @@ jobs:
       - uses: actions/toolkit/git-checkout@master
       - uses: actions/toolkit/docker-login@master
         with:
-          audience: u:1:bf26d707-dcbc-4a62-b95f-545fea724373
+          audience: u:1:52a7a0e8-e969-4e32-8f88-85e495b5cee5
       - uses: actions/toolkit/docker-build@master
