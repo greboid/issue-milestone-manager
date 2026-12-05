@@ -2,30 +2,35 @@ package main
 
 import (
 	"errors"
+	"flag"
 	"fmt"
 	"github.com/google/go-github/v34/github"
 	"issue-manager/rest"
+	"log/slog"
 	"os"
 	"strings"
 
 	"github.com/blang/semver/v4"
+	"github.com/csmith/slogflags"
 )
 
 func main() {
+	flag.Parse()
+	slogflags.Logger(slogflags.WithSetDefault(true))
 	client, user, repo, version, err := parseInput(
 		os.Getenv("INPUT_TOKEN"),
 		os.Getenv("GITHUB_REPOSITORY"),
 		os.Getenv("GITHUB_REF"),
 		os.Getenv("GITHUB_SHA"),
-		)
+	)
 	if err != nil {
-		fmt.Printf("Error with input: %s", err.Error())
+		slog.Error("Error with input", "error", err)
 	}
 	err = tagIssuesWithVersionAsMilestone(client, user, repo, version)
 	if err != nil {
-		fmt.Printf("Error tagging issues: %s", err.Error())
+		slog.Error("Error tagging issues", "error", err)
 	} else {
-		fmt.Printf("Issues tagged for %s", version)
+		slog.Info("Issues tagged", "version", version)
 	}
 }
 
@@ -82,7 +87,7 @@ func UpdateIssues(client IssueManager, user string, repo string, issues []*githu
 		err := client.UpdateIssue(user, repo, *issues[index].Number, milestoneID)
 		if err != nil {
 			updateErrors = true
-			fmt.Printf("Unable to update issue: %s", err.Error())
+			slog.Error("Unable to update issue", "issue", *issues[index].Number, "error", err)
 		}
 	}
 	return updateErrors
@@ -105,7 +110,7 @@ func refToVersion(ref string, sha string) string {
 	ref = strings.TrimPrefix(ref, "v")
 	version, err := semver.New(ref)
 	if err != nil {
-		fmt.Printf("Error: %s\n", err)
+		slog.Warn("Unable to parse version", "ref", ref, "error", err)
 		return "unknown"
 	}
 	return fmt.Sprintf("%d.%d.%d", version.Major, version.Minor, version.Patch)

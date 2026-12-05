@@ -8,9 +8,9 @@ import (
 )
 
 type Client struct {
-	Token string
+	Token  string
 	client *github.Client
-	ctx context.Context
+	ctx    context.Context
 }
 
 func NewClient(token string) *Client {
@@ -95,5 +95,3 @@ func (c *Client) GetIssues(user string, repo string) ([]*github.Issue, error) {
 	}
 	return allIssues, nil
 }
-
-

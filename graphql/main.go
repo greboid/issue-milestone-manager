@@ -50,7 +50,7 @@ func (c *Client) updateIssue(id githubv4.ID, milestone githubv4.ID) error {
 
 func (c *Client) getIssues(user string, repo string) ([]githubv4.ID, error) {
 	var allIssues []githubv4.ID
-	variables := map[string]interface{}{
+	variables := map[string]any{
 		"cursor": (*githubv4.String)(nil),
 		"query":  githubv4.String(fmt.Sprintf("is:issue user:%s repo:%s state:closed no:milestone", user, repo)),
 	}
@@ -65,14 +65,14 @@ func (c *Client) getIssues(user string, repo string) ([]githubv4.ID, error) {
 		if !getIssuesQuery.Search.PageInfo.HasNextPage {
 			break
 		}
-		variables["cursor"] = githubv4.NewString(getIssuesQuery.Search.PageInfo.EndCursor)
+		variables["cursor"] = new(getIssuesQuery.Search.PageInfo.EndCursor)
 	}
 	return allIssues, nil
 }
 
 func (c *Client) getMilestones(user string, repo string) ([]githubv4.ID, error) {
 	var allMilestones []githubv4.ID
-	variables := map[string]interface{}{
+	variables := map[string]any{
 		"cursor": (*githubv4.String)(nil),
 		"owner":  githubv4.String(user),
 		"name":   githubv4.String(repo),
@@ -88,7 +88,7 @@ func (c *Client) getMilestones(user string, repo string) ([]githubv4.ID, error) 
 		if !getMilestoneQuery.Repository.Milestones.PageInfo.HasNextPage {
 			break
 		}
-		variables["cursor"] = githubv4.NewString(getMilestoneQuery.Repository.Milestones.PageInfo.EndCursor)
+		variables["cursor"] = new(getMilestoneQuery.Repository.Milestones.PageInfo.EndCursor)
 	}
 	return allMilestones, nil
 }
