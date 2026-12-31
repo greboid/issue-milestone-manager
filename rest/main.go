@@ -3,8 +3,7 @@ package rest
 import (
 	"context"
 	"fmt"
-	"github.com/google/go-github/v66/github"
-	"golang.org/x/oauth2"
+	"github.com/google/go-github/v94/github"
 )
 
 type Client struct {
@@ -13,27 +12,23 @@ type Client struct {
 	ctx    context.Context
 }
 
-func NewClient(token string) *Client {
-	client := &Client{
-		Token: token,
+func NewClient(token string) (*Client, error) {
+	client, err := github.NewClient(github.WithAuthToken(token))
+	if err != nil {
+		return nil, err
 	}
-	client.client = client.getClient()
-	client.ctx = context.Background()
-	return client
-}
-
-func (c *Client) getClient() *github.Client {
-	oauthToken := &oauth2.Token{AccessToken: c.Token}
-	staticSource := oauth2.StaticTokenSource(oauthToken)
-	oauthClient := oauth2.NewClient(context.Background(), staticSource)
-	return github.NewClient(oauthClient)
+	return &Client{
+		Token:  token,
+		client: client,
+		ctx:    context.Background(),
+	}, nil
 }
 
 func (c *Client) UpdateIssue(user string, repo string, issueID int, milestoneID int) error {
-	update := &github.IssueRequest{
+	update := github.UpdateIssueRequest{
 		Milestone: &milestoneID,
 	}
-	_, _, err := c.client.Issues.Edit(c.ctx, user, repo, issueID, update)
+	_, _, err := c.client.Issues.Update(c.ctx, user, repo, issueID, update)
 	if err != nil {
 		return err
 	}
@@ -41,8 +36,8 @@ func (c *Client) UpdateIssue(user string, repo string, issueID int, milestoneID 
 }
 
 func (c *Client) CreateMilestone(user string, repo string, title string) (*int, error) {
-	mileStone := &github.Milestone{
-		Title: &title,
+	mileStone := github.CreateMilestoneRequest{
+		Title: title,
 	}
 	milestone, _, err := c.client.Issues.CreateMilestone(c.ctx, user, repo, mileStone)
 	if err != nil {

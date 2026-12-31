@@ -5,12 +5,12 @@ go 1.26.0
 require (
 	github.com/blang/semver/v4 v4.0.0
 	github.com/csmith/slogflags v1.2.0
-	github.com/google/go-github/v66 v66.0.0
+	github.com/google/go-github/v94 v94.0.0
 	github.com/shurcooL/githubv4 v0.0.0-20210725200734-83ba7b4c9228
 	golang.org/x/oauth2 v0.38.0
 )
 
 require (
-	github.com/google/go-querystring v1.1.0 // indirect
+	github.com/google/go-querystring v1.2.0 // indirect
 	github.com/shurcooL/graphql v0.0.0-20230722043721-ed46e5a46466 // indirect
 )

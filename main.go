@@ -4,7 +4,7 @@ import (
 	"errors"
 	"flag"
 	"fmt"
-	"github.com/google/go-github/v66/github"
+	"github.com/google/go-github/v94/github"
 	"issue-manager/rest"
 	"log/slog"
 	"os"
@@ -25,6 +25,7 @@ func main() {
 	)
 	if err != nil {
 		slog.Error("Error with input", "error", err)
+		os.Exit(1)
 	}
 	err = tagIssuesWithVersionAsMilestone(client, user, repo, version)
 	if err != nil {
@@ -46,7 +47,10 @@ func parseInput(token string, repository string, ref string, sha string) (IssueM
 	if version == "unknown" {
 		return nil, "", "", "", fmt.Errorf("unable to get version")
 	}
-	client := rest.NewClient(token)
+	client, err := rest.NewClient(token)
+	if err != nil {
+		return nil, "", "", "", fmt.Errorf("unable to create client: %w", err)
+	}
 	return client, user, repo, version, nil
 }
 
