@@ -3,7 +3,7 @@ package rest
 import (
 	"context"
 	"fmt"
-	"github.com/google/go-github/v54/github"
+	"github.com/google/go-github/v58/github"
 	"golang.org/x/oauth2"
 )
 
