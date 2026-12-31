@@ -4,7 +4,7 @@ import (
 	"errors"
 	"flag"
 	"fmt"
-	"github.com/google/go-github/v38/github"
+	"github.com/google/go-github/v42/github"
 	"issue-manager/rest"
 	"log/slog"
 	"os"
